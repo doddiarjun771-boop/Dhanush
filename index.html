@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dhanush</title>
+</head>
+<body>
+
+<h2>Dhanush</h2>
+<button onclick="getLocation()">Share Location</button>
+
+<p id="status"></p>
+
+<script>
+function getLocation() {
+  document.getElementById("status").innerText = "Requesting location...";
+
+  if (!navigator.geolocation) {
+    document.getElementById("status").innerText = "Geolocation not supported.";
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    function(position) {
+      let lat = position.coords.latitude;
+      let lon = position.coords.longitude;
+
+      document.getElementById("status").innerHTML =
+        "Latitude: " + lat + "<br>" +
+        "Longitude: " + lon + "<br><br>" +
+        "<a href='https://www.google.com/maps?q=" + lat + "," + lon + "' target='_blank'>Open in Google Maps</a>";
+    },
+    function() {
+      document.getElementById("status").innerText = "Permission denied.";
+    }
+  );
+}
+</script>
+
+</body>
+</html>
